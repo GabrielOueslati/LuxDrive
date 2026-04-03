@@ -1,0 +1,18 @@
+@import url("components/layout.css");
+@import url("components/sections.css");
+@import url("components/ui.css");
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #0b0b0b;
+  color: white;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.section {
+  padding: 60px 0;
+}

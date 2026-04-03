@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LuxDrive Lille</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+    .modal.open {
+      display: flex;
+    }
+    .modal-content {
+      background: #1a1a1a;
+      padding: 40px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      width: 400px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .modal-close:hover { color: #00aaff; }
+    .modal-content h2 { margin: 0 0 5px 0; font-size: 26px; }
+    .modal-content input {
+      padding: 12px;
+      border: 1px solid #333;
+      background: #0b0b0b;
+      color: white;
+      border-radius: 5px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      outline: none;
+    }
+    .modal-content input:focus { border-color: #00aaff; }
+    .modal-btn-reserve {
+      background: #00aaff;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 5px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+    }
+    .modal-btn-reserve:hover { background: #0088cc; }
+    .modal-btn-annuler {
+      background: transparent;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 5px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      border: 1px solid #333;
+      cursor: pointer;
+    }
+    .modal-btn-annuler:hover { border-color: white; }
+  </style>
+</head>
+<body>
+
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <h2 id="car-name"></h2>
+      <input type="text" placeholder="Votre nom">
+      <input type="date">
+      <input type="date">
+      <button class="modal-btn-reserve" onclick="closeModal()">Réserver</button>
+      <button class="modal-btn-annuler" onclick="closeModal()">Annuler</button>
+    </div>
+  </div>
+
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <h2>LuxDrive</h2>
+      <div class="nav-links">
+        <a href="#cars">Véhicules</a>
+        <a href="#prices">Tarifs</a>
+        <a href="#reservation">Réserver</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="banner">
+    <div class="container">
+      <h1>Louez <em>l'exception</em></h1>
+      <p>Voitures haut de gamme à Lille</p>
+      <a href="#cars" class="btn-primary">Découvrir</a>
+    </div>
+  </div>
+
+  <section id="cars" class="section">
+    <div class="container">
+      <h2>Nos véhicules</h2>
+      <div class="cards">
+        <div class="card" onclick="openBooking('Ferrari F8')">
+          <img src="https://images.unsplash.com/photo-1614200179396-2bdb77ebf81b?auto=format&fit=crop&w=800&q=80" alt="Ferrari F8">
+          <h3>Ferrari F8</h3>
+        </div>
+        <div class="card" onclick="openBooking('Lamborghini Huracan')">
+          <img src="https://images.unsplash.com/photo-1621285853634-713b8dd6b5fd?w=900&auto=format&fit=crop&q=60" alt="Lamborghini Huracan">
+          <h3>Lamborghini Huracan</h3>
+        </div>
+        <div class="card" onclick="openBooking('Porsche 911')">
+          <img src="https://images.unsplash.com/photo-1613978176081-7d7958fc932a?w=900&auto=format&fit=crop&q=60" alt="Porsche 911">
+          <h3>Porsche 911</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices" class="section">
+    <div class="container">
+      <h2>Tarifs</h2>
+      <div class="cards">
+        <div class="card" onclick="openBooking('Ferrari F8')">
+          <h3>Ferrari F8</h3>
+          <p class="price">900€/jour</p>
+        </div>
+        <div class="card" onclick="openBooking('Lamborghini Huracan')">
+          <h3>Lamborghini Huracan</h3>
+          <p class="price">850€/jour</p>
+        </div>
+        <div class="card" onclick="openBooking('Porsche 911')">
+          <h3>Porsche 911</h3>
+          <p class="price">600€/jour</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reservation" class="section">
+    <div class="container">
+      <h2>Réserver en ligne</h2>
+      <div class="typeform-container">
+        <iframe
+          src="https://form.typeform.com/to/ZBVJIrce"
+          width="100%"
+          height="600px"
+          frameborder="0"
+          allow="camera; microphone; autoplay; encrypted-media;">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="container">
+      <h2>Contact</h2>
+      <p>Email : contact@luxdrive.fr</p>
+      <p>Téléphone : 06 00 00 00 00</p>
+    </div>
+  </section>
+
+  <script>
+    function openBooking(car) {
+      document.getElementById('modal').classList.add('open');
+      document.getElementById('car-name').innerText = car;
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      document.getElementById('modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+    });
+  </script>
+
+</body>
+</html>

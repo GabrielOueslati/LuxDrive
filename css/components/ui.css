@@ -1,0 +1,11 @@
+.btn-primary {
+  background: #00aaff;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 5px;
+  text-decoration: none;
+}
+
+.modal {
+  display: none;
+}
